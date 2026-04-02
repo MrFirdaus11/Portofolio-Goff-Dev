@@ -1,0 +1,423 @@
+﻿:root {
+    --bg: #0d1224;
+    --bg-2: #0f1a3a;
+    --panel: rgba(255, 255, 255, 0.04);
+    --ink: #f7f7fb;
+    --muted: #9ba3ba;
+    --line: rgba(255, 255, 255, 0.14);
+    --accent: #7cf0ff;
+    --accent-2: #f6c55c;
+    --accent-3: #ff7aa2;
+    --danger: #ff7aa2;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Space Grotesk", sans-serif;
+    background: radial-gradient(130% 120% at 12% 12%, rgba(124, 240, 255, 0.14), transparent 45%),
+        radial-gradient(120% 110% at 88% 0%, rgba(246, 197, 92, 0.16), transparent 42%),
+        linear-gradient(160deg, var(--bg), var(--bg-2));
+    color: var(--ink);
+}
+
+h1, h2, h3 {
+    font-family: "DM Serif Display", serif;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.admin-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(12, 16, 32, 0.78);
+    backdrop-filter: blur(12px);
+}
+
+.admin-brand {
+    font-weight: 700;
+    letter-spacing: 0.6px;
+}
+
+.admin-nav a {
+    margin-left: 1.2rem;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 0.35rem 0.7rem;
+    border-radius: 10px;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.admin-nav a:hover {
+    color: var(--ink);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.danger-link {
+    color: var(--danger);
+}
+
+.admin-main {
+    flex: 1;
+    padding: 2.5rem;
+    width: min(1180px, 92vw);
+    margin: 0 auto;
+}
+
+.admin-footer {
+    padding: 1.5rem 2.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    background: rgba(10, 12, 24, 0.65);
+}
+
+.panel {
+    background: var(--panel);
+    border-radius: 18px;
+    padding: 2rem;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.panel + .panel {
+    margin-top: 2rem;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+}
+
+.table-filters {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.table-filters input,
+.table-filters select {
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+}
+
+.admin-hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stats {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+    padding: 1rem 1.4rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    min-width: 160px;
+    box-shadow: var(--shadow);
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.stat-value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.table {
+    margin-top: 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.table-row:nth-child(even) {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.table-head {
+    font-weight: 700;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.table-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.pagination {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 1rem;
+}
+
+.pagination a {
+    padding: 0.45rem 0.75rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+}
+
+.pagination a.active {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    color: #041120;
+    border-color: transparent;
+}
+
+.messages {
+    display: grid;
+    gap: 1rem;
+}
+
+.message-card {
+    padding: 1.4rem;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.03);
+    box-shadow: var(--shadow);
+}
+
+.message-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.trend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    align-items: end;
+}
+
+.trend-col {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+}
+
+.trend-bars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.4rem;
+    width: 100%;
+    align-items: end;
+}
+
+.bar {
+    border-radius: 10px 10px 4px 4px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--line);
+}
+
+.bar.project {
+    background: linear-gradient(160deg, var(--accent), #8ff6ff);
+}
+
+.bar.message {
+    background: linear-gradient(160deg, var(--accent-2), #ffd67d);
+}
+
+.trend-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.notice {
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+}
+
+.notice.success {
+    background: rgba(124, 240, 255, 0.1);
+    border: 1px solid rgba(124, 240, 255, 0.35);
+    color: #d8fbff;
+}
+
+.notice.error {
+    background: rgba(255, 122, 162, 0.12);
+    border: 1px solid rgba(255, 122, 162, 0.32);
+    color: #ffd6e4;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.form-stack {
+    display: grid;
+    gap: 1rem;
+}
+
+.form-stack label {
+    display: grid;
+    gap: 0.5rem;
+    font-weight: 500;
+    color: var(--ink);
+}
+
+input, textarea {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--ink);
+}
+
+input:focus, textarea:focus {
+    outline: 2px solid rgba(124, 240, 255, 0.4);
+    outline-offset: 1px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.btn.primary {
+    background: linear-gradient(120deg, var(--accent), var(--accent-2));
+    color: #041120;
+}
+
+.btn.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.btn.ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+}
+
+.btn.ghost:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.btn.danger {
+    background: rgba(255, 122, 162, 0.14);
+    border-color: rgba(255, 122, 162, 0.4);
+    color: #ffd6e4;
+}
+
+.text-link {
+    display: inline-flex;
+    margin-top: 1rem;
+    color: var(--accent);
+}
+
+.auth-body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: linear-gradient(140deg, #0d1224, #0f1a3a);
+}
+
+.auth-card {
+    width: min(420px, 90vw);
+    background: var(--panel);
+    padding: 2.5rem;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    text-align: left;
+}
+
+@media (max-width: 720px) {
+    .admin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .admin-main {
+        padding: 1.5rem;
+    }
+
+    .panel-head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .table-row {
+        grid-template-columns: 1fr;
+    }
+}
