@@ -45,3 +45,9 @@ CREATE TABLE password_resets (
     UNIQUE KEY token_unique (token),
     INDEX (admin_id)
 );
+
+CREATE TABLE site_settings (
+    setting_key VARCHAR(100) NOT NULL,
+    setting_value TEXT,
+    PRIMARY KEY (setting_key)
+);

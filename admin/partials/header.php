@@ -23,7 +23,9 @@ $pageTitle = $pageTitle ?? 'Admin';
                 <a href="projects.php">Proyek</a>
                 <a href="messages.php">Pesan</a>
                 <a href="settings.php">Pengaturan</a>
-                <a href="logout.php" class="danger-link">Logout</a>
+                <a href="password_change.php">Ganti Password</a>
+                <a href="db_export.php">Backup DB</a>
+                <a href="logout.php" class="danger-link" onclick="return confirm('Yakin ingin logout?')">Logout</a>
             </nav>
         </header>
         <main class="admin-main">

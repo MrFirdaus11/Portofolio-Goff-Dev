@@ -8,9 +8,14 @@ $errors = [];
 $username = '';
 
 if (is_post()) {
+    if (!verify_csrf_token()) {
+        csrf_die();
+    }
     $username = trim($_POST['username'] ?? '');
     if ($username === '') {
         $errors[] = 'Masukkan username.';
+    } elseif (!check_rate_limit('forgot_password', 3, 15)) {
+        $errors[] = 'Terlalu banyak percobaan. Silakan coba lagi nanti.';
     } else {
         $stmt = $mysqli->prepare('SELECT id FROM admins WHERE username = ? LIMIT 1');
         $stmt->bind_param('s', $username);
@@ -22,7 +27,9 @@ if (is_post()) {
             $insert = $mysqli->prepare('INSERT INTO password_resets (admin_id, token, expires_at) VALUES (?, ?, ?)');
             $insert->bind_param('iss', $adminId, $token, $expires);
             if ($insert->execute()) {
-                $resetLink = sprintf('%s/password_reset.php?token=%s', dirname($_SERVER['REQUEST_SCHEME'] . '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']), $token);
+                $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+                $baseUrl = $scheme . '://' . $_SERVER['HTTP_HOST'] . rtrim(dirname($_SERVER['SCRIPT_NAME']), '/') . '/';
+                $resetLink = $baseUrl . 'password_reset.php?token=' . $token;
                 $successMessage = 'Salin link reset ini lalu buka di browser: ' . $resetLink;
                 log_activity($mysqli, $adminId, 'password_reset_requested', 'Token dibuat');
             } else {
@@ -69,6 +76,7 @@ if (is_post()) {
                 Username
                 <input type="text" name="username" value="<?php echo e($username); ?>" required>
             </label>
+            <?php echo csrf_field(); ?>
             <button type="submit" class="btn primary">Buat Link Reset</button>
         </form>
 

@@ -1,10 +1,15 @@
 ﻿<?php
 require_once __DIR__ . '/../config/db.php';
 require_once __DIR__ . '/_guard.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: projects.php');
     exit;
+}
+
+if (!verify_csrf_token()) {
+    csrf_die();
 }
 
 $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;

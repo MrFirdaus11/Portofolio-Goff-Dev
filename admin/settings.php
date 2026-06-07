@@ -8,6 +8,9 @@ $saved = false;
 $errors = [];
 
 if (is_post()) {
+    if (!verify_csrf_token()) {
+        csrf_die();
+    }
     $fields = [
         'site_name', 'site_title', 'site_bio',
         'social_github', 'social_linkedin', 'social_instagram', 'social_email',
@@ -44,7 +47,7 @@ function s($settings, $key, $default = '') {
 ?>
 
 <?php if ($saved) : ?>
-    <div class="notice success">Pengaturan berhasil disperbarui.</div>
+    <div class="notice success">Pengaturan berhasil diperbarui.</div>
 <?php endif; ?>
 <?php if (!empty($errors)) : ?>
     <div class="notice error">
@@ -244,6 +247,7 @@ function s($settings, $key, $default = '') {
         </div>
     </section>
 
+    <?php echo csrf_field(); ?>
     <button type="submit" class="btn primary">Simpan Semua Pengaturan</button>
 </form>
 

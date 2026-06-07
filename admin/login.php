@@ -19,6 +19,9 @@ $errors = [];
 $username = '';
 
 if (is_post()) {
+    if (!verify_csrf_token()) {
+        csrf_die();
+    }
     $action = $_POST['action'] ?? 'login';
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -52,7 +55,9 @@ if (is_post()) {
             $errors[] = 'Gagal membuat admin. Coba lagi.';
         }
     } else {
-        if ($username === '' || $password === '') {
+        if (!check_rate_limit('login', 5, 15)) {
+            $errors[] = 'Terlalu banyak percobaan login. Silakan coba lagi nanti.';
+        } elseif ($username === '' || $password === '') {
             $errors[] = 'Masukkan username dan password.';
         } else {
             $stmt = $mysqli->prepare('SELECT id, password_hash FROM admins WHERE username = ? LIMIT 1');
@@ -99,6 +104,7 @@ if (is_post()) {
         <?php if ($hasAdmin) : ?>
             <form method="post" class="form-stack">
                 <input type="hidden" name="action" value="login">
+                <?php echo csrf_field(); ?>
                 <label>
                     Username
                     <input type="text" name="username" value="<?php echo e($username); ?>" required>
@@ -113,6 +119,7 @@ if (is_post()) {
         <?php else : ?>
             <form method="post" class="form-stack">
                 <input type="hidden" name="action" value="create_admin">
+                <?php echo csrf_field(); ?>
                 <label>
                     Username
                     <input type="text" name="username" value="<?php echo e($username); ?>" required>

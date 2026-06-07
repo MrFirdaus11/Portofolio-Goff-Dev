@@ -1,5 +1,6 @@
 ﻿<?php
 require_once __DIR__ . '/../config/db.php';
+require_once __DIR__ . '/_guard.php';
 require_once __DIR__ . '/../includes/functions.php';
 
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
@@ -32,6 +33,9 @@ if ($id > 0) {
 }
 
 if (is_post()) {
+    if (!verify_csrf_token()) {
+        csrf_die();
+    }
     $project['title'] = trim($_POST['title'] ?? '');
     $project['description'] = trim($_POST['description'] ?? '');
     $project['image_url'] = trim($_POST['image_url'] ?? '');
@@ -47,6 +51,11 @@ if (is_post()) {
     if (!empty($_FILES['image_file']['name'])) {
         $fileTmp = $_FILES['image_file']['tmp_name'];
         $fileName = basename($_FILES['image_file']['name']);
+        $fileSize = $_FILES['image_file']['size'];
+        $maxSize = 5 * 1024 * 1024; // 5 MB
+        if ($fileSize > $maxSize) {
+            $errors[] = 'Ukuran gambar maksimal 5 MB.';
+        }
         $fileType = mime_content_type($fileTmp);
         $allowed = ['image/jpeg', 'image/png', 'image/webp'];
         if (!in_array($fileType, $allowed, true)) {
@@ -139,6 +148,7 @@ require_once __DIR__ . '/partials/header.php';
                 <option value="draft" <?php echo $project['status'] === 'draft' ? 'selected' : ''; ?>>Draft</option>
             </select>
         </label>
+        <?php echo csrf_field(); ?>
         <button type="submit" class="btn primary">Simpan</button>
     </form>
 </section>

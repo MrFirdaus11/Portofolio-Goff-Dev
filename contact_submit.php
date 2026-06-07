@@ -7,6 +7,22 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
+if (!verify_csrf_token()) {
+    header('Location: index.php?error=csrf#contact');
+    exit;
+}
+
+if (!check_rate_limit('contact', 3, 30)) {
+    header('Location: index.php?error=ratelimit#contact');
+    exit;
+}
+
+// Honeypot — if filled, silently reject as spam
+if (!empty($_POST['website'])) {
+    header('Location: index.php?sent=1#contact');
+    exit;
+}
+
 $name = trim($_POST['name'] ?? '');
 $email = trim($_POST['email'] ?? '');
 $message = trim($_POST['message'] ?? '');

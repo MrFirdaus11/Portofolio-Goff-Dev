@@ -1,4 +1,7 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once __DIR__ . '/config/db.php';
 require_once __DIR__ . '/includes/functions.php';
 
@@ -20,6 +23,10 @@ if ($error === 'validation') {
     $errorMessage = 'Mohon lengkapi semua field dengan benar.';
 } elseif ($error === 'db') {
     $errorMessage = 'Maaf, terjadi kendala saat menyimpan pesan.';
+} elseif ($error === 'csrf') {
+    $errorMessage = 'Sesi habis. Silakan muat ulang halaman dan coba lagi.';
+} elseif ($error === 'ratelimit') {
+    $errorMessage = 'Terlalu banyak percobaan. Silakan coba lagi dalam 30 menit.';
 }
 
 // Helper to get tags as array
@@ -36,6 +43,11 @@ function tags_array(array $settings, string $key): array {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?php echo e(get_setting($settings, 'site_name', 'Portofolio')); ?></title>
     <meta name="description" content="<?php echo e(get_setting($settings, 'site_title')); ?> — <?php echo e(get_setting($settings, 'site_bio')); ?>">
+    <meta property="og:title" content="<?php echo e(get_setting($settings, 'site_name', 'Portofolio')); ?>">
+    <meta property="og:description" content="<?php echo e(get_setting($settings, 'site_title')); ?> — <?php echo e(get_setting($settings, 'site_bio')); ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?php echo e(($_SERVER['HTTPS'] ?? 'off') !== 'off' ? 'https' : 'http') . '://' . e($_SERVER['HTTP_HOST']) . e($_SERVER['REQUEST_URI']); ?>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='8' fill='%2364ffda'/><text x='24' y='32' text-anchor='middle' font-size='28' font-weight='700' font-family='sans-serif' fill='%230a192f'>P</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -158,7 +170,7 @@ function tags_array(array $settings, string $key): array {
                             <div class="project-card">
                                 <div class="project-thumb">
                                     <?php if (!empty($project['image_url'])) : ?>
-                                        <img src="<?php echo e($project['image_url']); ?>" alt="<?php echo e($project['title']); ?>">
+                                        <img src="<?php echo e($project['image_url']); ?>" alt="<?php echo e($project['title']); ?>" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27120%27 height=%2772%27 viewBox=%270 0 120 72%27%3E%3Crect width=%27120%27 height=%2772%27 fill=%27%23112240%27/%3E%3Ctext x=%2760%27 y=%2744%27 text-anchor=%27middle%27 font-size=%2724%27 font-weight=%27700%27 font-family=%27sans-serif%27 fill=%27%2364ffda%27%3E<?php echo e(substr($project['title'], 0, 1)); ?><%3C/text%3E%3C/svg%3E'">
                                     <?php else : ?>
                                         <?php $initial = $project['title'] !== '' ? strtoupper(substr($project['title'], 0, 1)) : 'P'; ?>
                                         <div class="placeholder-img"><?php echo e($initial); ?></div>
@@ -200,6 +212,10 @@ function tags_array(array $settings, string $key): array {
                 <?php endif; ?>
 
                 <form class="contact-form" method="post" action="contact_submit.php">
+                    <?php echo csrf_field(); ?>
+                    <div style="position:absolute;left:-9999px" aria-hidden="true">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
                     <div class="form-group">
                         <label for="name">Nama</label>
                         <input type="text" id="name" name="name" required>

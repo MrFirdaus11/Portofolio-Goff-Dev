@@ -114,6 +114,7 @@ require_once __DIR__ . '/partials/header.php';
                         <a class="btn ghost" href="project_form.php?id=<?php echo e($project['id']); ?>">Edit</a>
                         <form method="post" action="project_delete.php" onsubmit="return confirm('Hapus proyek ini?');">
                             <input type="hidden" name="id" value="<?php echo e($project['id']); ?>">
+                            <input type="hidden" name="csrf_token" value="<?php echo e(generate_csrf_token()); ?>">
                             <button type="submit" class="btn danger">Hapus</button>
                         </form>
                     </span>

@@ -18,11 +18,16 @@ if ($token === '') {
 }
 
 if (is_post() && isset($hasToken) && $hasToken) {
-    $password = $_POST['password'] ?? '';
-    if (strlen($password) < 6) {
-        $errors[] = 'Password minimal 6 karakter.';
+    if (!verify_csrf_token()) {
+        csrf_die();
+    }
+    if (!check_rate_limit('reset_password', 3, 15)) {
+        $errors[] = 'Terlalu banyak percobaan. Silakan coba lagi nanti.';
     } else {
-        if (new DateTime() > new DateTime($expiresAt)) {
+        $password = $_POST['password'] ?? '';
+        if (strlen($password) < 6) {
+            $errors[] = 'Password minimal 6 karakter.';
+        } elseif (new DateTime() > new DateTime($expiresAt)) {
             $errors[] = 'Token sudah kedaluwarsa.';
         } else {
             $hash = password_hash($password, PASSWORD_DEFAULT);
@@ -72,6 +77,7 @@ if (is_post() && isset($hasToken) && $hasToken) {
 
         <?php if (isset($hasToken) && $hasToken && $successMessage === '') : ?>
             <form method="post" class="form-stack">
+                <?php echo csrf_field(); ?>
                 <label>
                     Username
                     <input type="text" value="<?php echo e($username); ?>" disabled>
